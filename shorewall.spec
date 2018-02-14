@@ -1,12 +1,17 @@
-%global mainver 5.1.10
+%global mainver 5.1.12
 %global baseurl http://www.shorewall.net/pub/shorewall/5.1/shorewall-%{mainver}/
 
 # A very helpful document for packaging Shorewall is "Anatomy of Shorewall 4.0"
 # which is found at http://www.shorewall.net/Anatomy.html
 
 Name:           shorewall
+<<<<<<< HEAD
 Version:        %{mainver}.2
 Release:        2%{?dist}
+=======
+Version:        %{mainver}
+Release:        1%{?dist}
+>>>>>>> 9cfd62320f9b39fafaa059d9d8e3a7952505f9ca
 Summary:        An iptables front end for firewall configuration
 Group:          Applications/System
 License:        GPLv2+
@@ -160,9 +165,6 @@ chmod 755 $RPM_BUILD_ROOT%{_sbindir}/shorewall6-lite
 chmod 644 $RPM_BUILD_ROOT%{_sysconfdir}/shorewall-lite/shorewall-lite.conf
 chmod 644 $RPM_BUILD_ROOT%{_sysconfdir}/shorewall6-lite/shorewall6-lite.conf
 chmod 755 $RPM_BUILD_ROOT%{_sysconfdir}/NetworkManager/dispatcher.d/01-shorewall
-
-%clean
-rm -rf $RPM_BUILD_ROOT
 
 %post
 %systemd_post shorewall.service
@@ -334,8 +336,13 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+<<<<<<< HEAD
 * Fri Feb 09 2018 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 5.1.10.2-2
 - Escape macros in %%changelog
+=======
+* Fri Feb 09 2018 Michele Baldessari <michele@acksyn.org> - 5.1.12
+- New upstream release
+>>>>>>> 9cfd62320f9b39fafaa059d9d8e3a7952505f9ca
 
 * Mon Jan 08 2018 Michele Baldessari <michele@acksyn.org> - 5.1.10.2-1
 - New upstream release
