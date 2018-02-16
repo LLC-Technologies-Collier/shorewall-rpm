@@ -161,9 +161,6 @@ chmod 644 $RPM_BUILD_ROOT%{_sysconfdir}/shorewall-lite/shorewall-lite.conf
 chmod 644 $RPM_BUILD_ROOT%{_sysconfdir}/shorewall6-lite/shorewall6-lite.conf
 chmod 755 $RPM_BUILD_ROOT%{_sysconfdir}/NetworkManager/dispatcher.d/01-shorewall
 
-%clean
-rm -rf $RPM_BUILD_ROOT
-
 %post
 %systemd_post shorewall.service
 %if 0%{?fedora} >= 21
@@ -337,6 +334,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 * Fri Feb 16 2018 Michele Baldessari <michele@acksyn.org> - 5.1.12.1
 - New upstream release
 
+* Fri Feb 09 2018 Igor Gnatenko <ignatenkobrain@fedoraproject.org> - 5.1.10.2-2
+- Escape macros in %%changelog
+
 * Fri Feb 09 2018 Michele Baldessari <michele@acksyn.org> - 5.1.12
 - New upstream release
 
@@ -415,7 +415,7 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 * Tue Feb 09 2016 Michele Baldessari <michele@acksyn.org> - 5.0.4-1
 - Update to 5.0.4
-- Move license to %license tag
+- Move license to %%license tag
 
 * Thu Feb 04 2016 Fedora Release Engineering <releng@fedoraproject.org> - 4.6.13.1-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
