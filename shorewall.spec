@@ -5,7 +5,7 @@
 # which is found at http://www.shorewall.net/Anatomy.html
 
 Name:           shorewall
-Version:        %{mainver}
+Version:        %{mainver}.2
 Release:        1%{?dist}
 Summary:        An iptables front end for firewall configuration
 Group:          Applications/System
@@ -331,6 +331,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Mon May 07 2018 Michele Baldessari <michele@acksyn.org> - 5.2.0.2
+- New upstream release
+
 * Wed Apr 11 2018 Michele Baldessari <michele@acksyn.org> - 5.2.0
 - New upstream release
 
