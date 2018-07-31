@@ -5,8 +5,8 @@
 # which is found at http://www.shorewall.net/Anatomy.html
 
 Name:           shorewall
-Version:        %{mainver}.2
-Release:        2%{?dist}
+Version:        %{mainver}.4
+Release:        1%{?dist}
 Summary:        An iptables front end for firewall configuration
 Group:          Applications/System
 License:        GPLv2+
@@ -331,6 +331,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Tue Jul 31 2018 Michele Baldessari <michele@acksyn.org> - 5.2.0.4-1
+- New upstream release
+
 * Sat Jul 14 2018 Fedora Release Engineering <releng@fedoraproject.org> - 5.2.0.2-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
 
