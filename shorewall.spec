@@ -1,11 +1,11 @@
-%global mainver 5.2.0
+%global mainver 5.2.2
 %global baseurl http://www.shorewall.net/pub/shorewall/5.2/shorewall-%{mainver}/
 
 # A very helpful document for packaging Shorewall is "Anatomy of Shorewall 4.0"
 # which is found at http://www.shorewall.net/Anatomy.html
 
 Name:           shorewall
-Version:        %{mainver}.5
+Version:        %{mainver}
 Release:        1%{?dist}
 Summary:        An iptables front end for firewall configuration
 Group:          Applications/System
@@ -331,6 +331,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Mon Jan 21 2019 Michele Baldessari <michele@acksyn.org> - 5.2.2-1
+- New upstream release
+
 * Mon Aug 06 2018 Michele Baldessari <michele@acksyn.org> - 5.2.0.5-1
 - New upstream release
 
