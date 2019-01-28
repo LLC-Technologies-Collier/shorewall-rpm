@@ -8,7 +8,6 @@ Name:           shorewall
 Version:        %{mainver}
 Release:        1%{?dist}
 Summary:        An iptables front end for firewall configuration
-Group:          Applications/System
 License:        GPLv2+
 URL:            http://www.shorewall.net/
 Provides:       shorewall(firewall) = %{version}-%{release}
@@ -44,7 +43,6 @@ standalone GNU/Linux system.
 
 %package -n shorewall6
 Summary:        Files for the IPV6 Shorewall Firewall
-Group:          Applications/System
 Provides:       shorewall(firewall) = %{version}-%{release}
 
 Requires:         shorewall-core = %{version}-%{release}
@@ -61,7 +59,6 @@ This package contains the files required for IPV6 functionality of the
 Shoreline Firewall (shorewall).
 
 %package lite
-Group:          Applications/System
 Summary:        Shorewall firewall for compiled rulesets
 Provides:       shorewall(firewall) = %{version}-%{release}
 
@@ -79,7 +76,6 @@ machine with a Shorewall rule compiler. A machine running Shorewall
 Lite does not need to have a Shorewall rule compiler installed.
 
 %package -n shorewall6-lite
-Group:          Applications/System
 Summary:        Shorewall firewall for compiled IPV6 rulesets
 Provides:       shorewall(firewall) = %{version}-%{release}
 
@@ -98,14 +94,12 @@ compiler. A machine running Shorewall Lite does not need to have a
 Shorewall rule compiler installed.
 
 %package core
-Group:          Applications/System
 Summary:        Core libraries for Shorewall
 
 %description core
 This package contains the core libraries for Shorewall.
 
 %package init
-Group:          Applications/System
 Summary:        Initialization functionality and NetworkManager integration for Shorewall
 
 Requires:         shorewall(firewall) = %{version}-%{release}
