@@ -6,7 +6,7 @@
 
 Name:           shorewall
 Version:        %{mainver}
-Release:        3%{?dist}
+Release:        4%{?dist}
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
@@ -18,6 +18,8 @@ Source2:        %{baseurl}/%{name}6-%{version}.tar.bz2
 Source3:        %{baseurl}/%{name}6-lite-%{version}.tar.bz2
 Source4:        %{baseurl}/%{name}-init-%{version}.tar.bz2
 Source5:        %{baseurl}/%{name}-core-%{version}.tar.bz2
+
+Patch0:         %{name}-init-5.2.2-nm-dispatcher-dir.patch
 
 BuildRequires:  perl-interpreter
 BuildRequires:  perl-generators
@@ -103,7 +105,7 @@ This package contains the core libraries for Shorewall.
 Summary:        Initialization functionality and NetworkManager integration for Shorewall
 
 Requires:         shorewall(firewall) = %{version}-%{release}
-Requires:         NetworkManager
+Requires:         NetworkManager >= 1.20
 Requires:         shorewall = %{version}-%{release}
 Requires:         iptables iproute logrotate
 Requires(post):   systemd
@@ -130,6 +132,10 @@ find -name shorewall\*.conf |
     xargs sed -i -e 's/^MODULE_SUFFIX=ko$/MODULE_SUFFIX="ko.xz ko"/'
 %endif
 
+pushd %{name}-init-%{version}
+%patch0 -p1
+popd
+
 %build
 
 %install
@@ -153,7 +159,7 @@ chmod 755 $RPM_BUILD_ROOT%{_sbindir}/shorewall-lite
 chmod 755 $RPM_BUILD_ROOT%{_sbindir}/shorewall6-lite
 chmod 644 $RPM_BUILD_ROOT%{_sysconfdir}/shorewall-lite/shorewall-lite.conf
 chmod 644 $RPM_BUILD_ROOT%{_sysconfdir}/shorewall6-lite/shorewall6-lite.conf
-chmod 755 $RPM_BUILD_ROOT%{_sysconfdir}/NetworkManager/dispatcher.d/01-shorewall
+chmod 755 $RPM_BUILD_ROOT%{_prefix}/lib/NetworkManager/dispatcher.d/01-shorewall
 
 %post
 %systemd_post shorewall.service
@@ -315,7 +321,7 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 %license shorewall-init-%{version}/COPYING
 %doc shorewall-init-%{version}/{changelog.txt,releasenotes.txt}
 %{_sbindir}/shorewall-init
-%{_sysconfdir}/NetworkManager/dispatcher.d/01-shorewall
+%{_prefix}/lib/NetworkManager/dispatcher.d/01-shorewall
 %config(noreplace) %{_sysconfdir}/sysconfig/shorewall-init
 %{_sysconfdir}/logrotate.d/shorewall-init
 %{_mandir}/man8/shorewall-init.8.*
@@ -325,6 +331,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Thu Aug 22 2019 Lubomir Rintel <lkundrak@v3.sk> - 5.2.2-4
+- Move the NetworkManager dispatcher script out of /etc
+
 * Fri Jul 26 2019 Fedora Release Engineering <releng@fedoraproject.org> - 5.2.2-3
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
 
