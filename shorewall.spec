@@ -1,4 +1,4 @@
-%global mainver 5.2.2
+%global mainver 5.2.3
 %global baseurl http://www.shorewall.net/pub/shorewall/5.2/shorewall-%{mainver}/
 
 # A very helpful document for packaging Shorewall is "Anatomy of Shorewall 4.0"
@@ -6,7 +6,7 @@
 
 Name:           shorewall
 Version:        %{mainver}
-Release:        4%{?dist}
+Release:        1%{?dist}
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
@@ -153,8 +153,8 @@ for i in shorewall-core shorewall shorewall-lite shorewall6 shorewall6-lite shor
 done
 
 # Fix up file permissions
-chmod 644 $RPM_BUILD_ROOT%{_datadir}/shorewall-lite/{helpers,modules}
-chmod 644 $RPM_BUILD_ROOT%{_datadir}/shorewall6-lite/{helpers,modules}
+chmod 644 $RPM_BUILD_ROOT%{_datadir}/shorewall-lite/helpers
+chmod 644 $RPM_BUILD_ROOT%{_datadir}/shorewall6-lite/helpers
 chmod 755 $RPM_BUILD_ROOT%{_sbindir}/shorewall-lite
 chmod 755 $RPM_BUILD_ROOT%{_sbindir}/shorewall6-lite
 chmod 644 $RPM_BUILD_ROOT%{_sysconfdir}/shorewall-lite/shorewall-lite.conf
@@ -241,7 +241,7 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 %{_datadir}/shorewall/lib.cli-std
 %{_datadir}/shorewall/lib.runtime
 %{_datadir}/shorewall/macro.*
-%{_datadir}/shorewall/modules*
+#%{_datadir}/shorewall/modules*
 %{_datadir}/shorewall/prog.*
 %{_datadir}/shorewall/version
 %{_libexecdir}/shorewall/compiler.pl
@@ -331,6 +331,11 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Sun Feb 09 2020 Michele Baldessari <michele@acksyn.org> - 5.2.3-1
+- New upstream release
+- Remove "modules" folders since 8f42a6a72bae3b8dd063f7d6aa9984145ca51907 merged and
+  only helpers are installed
+
 * Thu Aug 22 2019 Lubomir Rintel <lkundrak@v3.sk> - 5.2.2-4
 - Move the NetworkManager dispatcher script out of /etc
 
