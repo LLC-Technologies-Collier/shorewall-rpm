@@ -241,7 +241,6 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 %{_datadir}/shorewall/lib.cli-std
 %{_datadir}/shorewall/lib.runtime
 %{_datadir}/shorewall/macro.*
-#%{_datadir}/shorewall/modules*
 %{_datadir}/shorewall/prog.*
 %{_datadir}/shorewall/version
 %{_libexecdir}/shorewall/compiler.pl
@@ -335,6 +334,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 - New upstream release
 - Remove "modules" folders since 8f42a6a72bae3b8dd063f7d6aa9984145ca51907 merged and
   only helpers are installed
+
+* Thu Jan 30 2020 Fedora Release Engineering <releng@fedoraproject.org> - 5.2.2-5
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
 
 * Thu Aug 22 2019 Lubomir Rintel <lkundrak@v3.sk> - 5.2.2-4
 - Move the NetworkManager dispatcher script out of /etc
