@@ -6,7 +6,7 @@
 
 Name:           shorewall
 Version:        %{mainver}.7
-Release:        1%{?dist}
+Release:        2%{?dist}
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
@@ -21,9 +21,22 @@ Source5:        %{baseurl}/%{name}-core-%{version}.tar.bz2
 
 Patch0:         %{name}-init-5.2.2-nm-dispatcher-dir.patch
 
-BuildRequires:  perl-interpreter
 BuildRequires:  perl-generators
+BuildRequires:  perl-interpreter
+BuildRequires:  perl(autouse)
+BuildRequires:  perl(constant)
+BuildRequires:  perl(Cwd)
 BuildRequires:  perl(Digest::SHA)
+BuildRequires:  perl(Errno)
+BuildRequires:  perl(File::Basename)
+BuildRequires:  perl(File::Glob)
+BuildRequires:  perl(File::Temp)
+BuildRequires:  perl(FindBin)
+BuildRequires:  perl(Getopt::Long)
+BuildRequires:  perl(lib)
+BuildRequires:  perl(Scalar::Util)
+BuildRequires:  perl(strict)
+BuildRequires:  perl(warnings)
 BuildRequires:  systemd
 
 BuildArch:      noarch
@@ -330,6 +343,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Mon Mar 16 2020 Jitka Plesnikova <jplesnik@redhat.com> - 5.2.3.7-2
+- Specify all perl's build-requires
+
 * Sat Mar 07 2020 Michele Baldessari <michele@acksyn.org> - 5.2.3.7-1
 - New upstream release
 
