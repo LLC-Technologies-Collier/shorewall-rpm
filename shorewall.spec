@@ -1,12 +1,12 @@
-%global mainver 5.2.3
+%global mainver 5.2.4
 %global baseurl http://www.shorewall.net/pub/shorewall/5.2/shorewall-%{mainver}/
 
 # A very helpful document for packaging Shorewall is "Anatomy of Shorewall 4.0"
 # which is found at http://www.shorewall.net/Anatomy.html
 
 Name:           shorewall
-Version:        %{mainver}.7
-Release:        2%{?dist}
+Version:        %{mainver}.1
+Release:        1%{?dist}
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
@@ -23,6 +23,7 @@ Patch0:         %{name}-init-5.2.2-nm-dispatcher-dir.patch
 
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
+BuildRequires:  perl-sort
 BuildRequires:  perl(autouse)
 BuildRequires:  perl(constant)
 BuildRequires:  perl(Cwd)
@@ -343,6 +344,10 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Sat Apr 18 2020 Michele Baldessari <michele@acksyn.org> - 5.2.4.1-1
+- New upstream
+- Add perl-sort to build-requires
+
 * Mon Mar 16 2020 Jitka Plesnikova <jplesnik@redhat.com> - 5.2.3.7-2
 - Specify all perl's build-requires
 
