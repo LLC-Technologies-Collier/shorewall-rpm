@@ -5,13 +5,8 @@
 # which is found at http://www.shorewall.net/Anatomy.html
 
 Name:           shorewall
-<<<<<<< HEAD
 Version:        %{mainver}
 Release:        1%{?dist}
-=======
-Version:        %{mainver}.5
-Release:        2%{?dist}
->>>>>>> ca0e4a58d06d0f100b5c3046b768e7fbf00014e1
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
