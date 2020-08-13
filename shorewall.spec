@@ -5,8 +5,13 @@
 # which is found at http://www.shorewall.net/Anatomy.html
 
 Name:           shorewall
+<<<<<<< HEAD
 Version:        %{mainver}
 Release:        1%{?dist}
+=======
+Version:        %{mainver}.5
+Release:        2%{?dist}
+>>>>>>> ca0e4a58d06d0f100b5c3046b768e7fbf00014e1
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
@@ -344,8 +349,12 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+<<<<<<< HEAD
 * Thu Aug 13 2020 Michele Baldessari <michele@acksyn.org> - 5.2.7-1
 - New upstream
+
+* Wed Jul 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 5.2.4.5-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_33_Mass_Rebuild
 
 * Thu May 14 2020 Michele Baldessari <michele@acksyn.org> - 5.2.4.5-1
 - New upstream
