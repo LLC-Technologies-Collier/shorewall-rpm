@@ -349,7 +349,6 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
-<<<<<<< HEAD
 * Thu Aug 13 2020 Michele Baldessari <michele@acksyn.org> - 5.2.7-1
 - New upstream
 
