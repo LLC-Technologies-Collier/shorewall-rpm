@@ -1,4 +1,4 @@
-%global mainver 5.2.7
+%global mainver 5.2.8
 %global baseurl http://www.shorewall.net/pub/shorewall/5.2/shorewall-%{mainver}/
 
 # A very helpful document for packaging Shorewall is "Anatomy of Shorewall 4.0"
@@ -35,6 +35,7 @@ BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Getopt::Long)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Scalar::Util)
+BuildRequires:  perl(Sys::Hostname)
 BuildRequires:  perl(sort)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
@@ -344,6 +345,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Fri Sep 25 2020 Michele Baldessari <michele@acksyn.org> - 5.2.8-1
+- New upstream
+
 * Thu Aug 13 2020 Michele Baldessari <michele@acksyn.org> - 5.2.7-1
 - New upstream
 
