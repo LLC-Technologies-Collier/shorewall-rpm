@@ -6,7 +6,7 @@
 
 Name:           shorewall
 Version:        %{mainver}
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
@@ -35,7 +35,7 @@ BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Getopt::Long)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Scalar::Util)
-BuildRequires:  perl(Sys::Hostname)
+BuildRequires:  perl(Sys::Hostname::Long)
 BuildRequires:  perl(sort)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
@@ -46,6 +46,7 @@ BuildArch:      noarch
 Requires:         shorewall-core = %{version}-%{release}
 Requires:         iproute
 Requires:         iptables
+Requires:         perl(Sys::Hostname::Long)
 Requires:         sed
 Requires(post):   sed
 Requires(post):   systemd
@@ -345,6 +346,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Fri Sep 24 2021 Michele Baldessari <michele@acksyn.org> - 5.2.8-5
+- Add perl-Sys-Hostname-Long as a dep (rhbz#1957278)
+
 * Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 5.2.8-4
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
 
