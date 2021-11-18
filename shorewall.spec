@@ -6,7 +6,7 @@
 
 Name:           shorewall
 Version:        %{mainver}
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
@@ -36,7 +36,7 @@ BuildRequires:  perl(FindBin)
 BuildRequires:  perl(Getopt::Long)
 BuildRequires:  perl(lib)
 BuildRequires:  perl(Scalar::Util)
-BuildRequires:  perl(Sys::Hostname::Long)
+BuildRequires:  perl(Sys::Hostname)
 BuildRequires:  perl(sort)
 BuildRequires:  perl(strict)
 BuildRequires:  perl(warnings)
@@ -47,7 +47,7 @@ BuildArch:      noarch
 Requires:         shorewall-core = %{version}-%{release}
 Requires:         iproute
 Requires:         iptables
-Requires:         perl(Sys::Hostname::Long)
+Requires:         perl(Sys::Hostname)
 Requires:         sed
 Requires(post):   sed
 Requires(post):   systemd
@@ -348,6 +348,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Thu Nov 18 2021 Michele Baldessari <michele@acksyn.org> - 5.2.8-7
+- Correct perl-Sys-Hostname dep
+
 * Thu Nov 18 2021 Michele Baldessari <michele@acksyn.org> - 5.2.8-6
 - Set StandardOutput to journal by adding ba87937f49010b873307240e3a6f22deac511d89
 
