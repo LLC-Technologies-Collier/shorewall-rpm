@@ -20,6 +20,7 @@ Source4:        %{baseurl}/%{name}-init-%{version}.tar.bz2
 Source5:        %{baseurl}/%{name}-core-%{version}.tar.bz2
 
 Patch0:         %{name}-init-5.2.7-nm-dispatcher-dir.patch
+Patch1:         systemd-journal.patch
 
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
@@ -151,6 +152,7 @@ find -name shorewall\*.conf |
 pushd %{name}-init-%{version}
 %patch0 -p1
 popd
+%patch1 -p1
 
 %build
 
@@ -346,6 +348,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Thu Nov 18 2021 Michele Baldessari <michele@acksyn.org> - 5.2.8-6
+- Set StandardOutput to journal by adding ba87937f49010b873307240e3a6f22deac511d89
+
 * Fri Sep 24 2021 Michele Baldessari <michele@acksyn.org> - 5.2.8-5
 - Add perl-Sys-Hostname-Long as a dep (rhbz#1957278)
 
