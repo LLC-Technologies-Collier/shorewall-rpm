@@ -6,7 +6,7 @@
 
 Name:           shorewall
 Version:        %{mainver}
-Release:        7%{?dist}
+Release:        8%{?dist}
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
@@ -348,6 +348,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 5.2.8-8
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
+
 * Thu Nov 18 2021 Michele Baldessari <michele@acksyn.org> - 5.2.8-7
 - Correct perl-Sys-Hostname dep
 
