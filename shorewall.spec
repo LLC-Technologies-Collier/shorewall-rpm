@@ -6,7 +6,7 @@
 
 Name:           shorewall
 Version:        %{mainver}
-Release:        8%{?dist}
+Release:        9%{?dist}
 Summary:        An iptables front end for firewall configuration
 License:        GPLv2+
 URL:            http://www.shorewall.net/
@@ -21,6 +21,7 @@ Source5:        %{baseurl}/%{name}-core-%{version}.tar.bz2
 
 Patch0:         %{name}-init-5.2.7-nm-dispatcher-dir.patch
 Patch1:         systemd-journal.patch
+Patch2:         shorewall-5.2.8--Rewrite-gethostbyname2-and-inet_ntop-to-newer-getadd.patch
 
 BuildRequires:  perl-generators
 BuildRequires:  perl-interpreter
@@ -66,7 +67,6 @@ Provides:       shorewall(firewall) = %{version}-%{release}
 
 Requires:         shorewall-core = %{version}-%{release}
 Requires:         iptables iproute
-Requires:         perl(Socket6)
 Requires:         sed
 Requires(post):   sed
 Requires(post):   systemd
@@ -153,6 +153,7 @@ pushd %{name}-init-%{version}
 %patch0 -p1
 popd
 %patch1 -p1
+%patch2 -p1
 
 %build
 
@@ -348,6 +349,10 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Tue Feb 08 2022 Michal Josef Špaček <mspacek@redhat.com> - 5.2.8-9
+- Rewrite gethostbyname2 and inet_ntop to newer getaddrinfo and getnameinfo
+  Remove depencency to perl-Socket6.
+
 * Sat Jan 22 2022 Fedora Release Engineering <releng@fedoraproject.org> - 5.2.8-8
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
 
