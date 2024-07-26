@@ -6,9 +6,10 @@
 
 Name:           shorewall
 Version:        %{mainver}
-Release:        14%{?dist}
+Release:        15%{?dist}
 Summary:        An iptables front end for firewall configuration
-License:        GPLv2+
+# Automatically converted from old format: GPLv2+ - review is highly recommended.
+License:        GPL-2.0-or-later
 URL:            http://www.shorewall.net/
 Provides:       shorewall(firewall) = %{version}-%{release}
 
@@ -349,6 +350,9 @@ sed -i.rpmbak -e '/^MODULE_SUFFIX=ko$/s/=ko$/="ko.xz ko"/' /etc/shorewall6/shore
 
 
 %changelog
+* Fri Jul 26 2024 Miroslav Suchý <msuchy@redhat.com> - 5.2.8-15
+- convert license to SPDX
+
 * Sat Jul 20 2024 Fedora Release Engineering <releng@fedoraproject.org> - 5.2.8-14
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_41_Mass_Rebuild
 
